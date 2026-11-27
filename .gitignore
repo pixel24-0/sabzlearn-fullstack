@@ -1,0 +1,25 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+*.log
+
+# secrets & local config
+.env
+*.env
+
+# runtime state (created/edited from the admin panel)
+site_settings.json
+course_sales.json
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
