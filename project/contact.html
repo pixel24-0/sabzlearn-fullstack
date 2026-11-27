@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس با ما و پشتیبانی — سبزلرن</title>
+  <meta name="description" content="راه‌های ارتباط با سبزلرن؛ پشتیبانی، تیکت، تلگرام، ایمیل و فرم تدریس در سبزلرن">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <link rel="stylesheet" href="css/pages.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تماس با ما | سبزلرن">
+  <meta property="og:description" content="فرم پیام به پشتیبانی و فرم تدریس در سبزلرن.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="تماس با ما | سبزلرن">
+  <meta name="twitter:description" content="فرم پیام به پشتیبانی و فرم تدریس در سبزلرن.">
+</head>
+<body data-layout="site" data-page="contact">
+
+  <main class="courses-main">
+    <div class="container">
+
+      <div class="page-head">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">سبزلرن</a>
+          <svg class="ic"><use href="#i-arrow-l"/></svg>
+          <b>تماس با ما</b>
+        </nav>
+        <h1 class="page-title">تماس <span class="g">با ما</span></h1>
+        <p class="page-sub">قبل از خرید سوال دارید؟ مشکلی در حساب یا دوره پیش آمده؟ یا می‌خواهید مدرس شوید؟ همه راه‌ها این‌جاست.</p>
+      </div>
+
+      <div class="contact-cards">
+        <a class="c-card" href="account.html#tickets">
+          <div class="c-ic g"><svg class="ic"><use href="#i-alert"/></svg></div>
+          <b>تیکت پشتیبانی</b>
+          <p>سریع‌ترین راه رسیدگی به مشکل‌های دوره و حساب کاربری؛ با دپارتمان و اولویت مناسب</p>
+          <span class="c-l">ثبت تیکت</span>
+        </a>
+        <a class="c-card" href="https://t.me/sabzlearn_support" target="_blank" rel="noopener">
+          <div class="c-ic b"><svg class="ic"><use href="#i-tg"/></svg></div>
+          <b>پشتیبان تلگرام</b>
+          <p>برای سوال‌های کوتاه قبل از خرید، پاسخ‌گویی سریع در ساعات کاری</p>
+          <span class="c-l" dir="ltr">@sabzlearn_support</span>
+        </a>
+        <a class="c-card" href="mailto:info@sabzlearn.ir">
+          <div class="c-ic y"><svg class="ic"><use href="#i-bell"/></svg></div>
+          <b>ایمیل</b>
+          <p>برای پیشنهاد همکاری، سوال‌های سازمانی و برگزاری دوره اختصاصی برای تیم‌ها</p>
+          <span class="c-l" dir="ltr">info@sabzlearn.ir</span>
+        </a>
+        <a class="c-card" href="faq.html">
+          <div class="c-ic p"><svg class="ic"><use href="#i-search"/></svg></div>
+          <b>سوالات متداول</b>
+          <p>پاسخ پرتکرارترین سوال‌ها درباره خرید، پنل کاربری، لایسنس و پشتیبانی</p>
+          <span class="c-l">مشاهده سوالات</span>
+        </a>
+      </div>
+
+      <div class="contact-layout">
+        <div class="form-card">
+          <h2>فرم تماس</h2>
+          <p class="form-sub">پیام شما مستقیم برای تیم پشتیبانی ثبت می‌شود؛ حداکثر زمان پاسخ ۲۴ ساعت.</p>
+          <form id="contact-form" novalidate>
+            <div>
+              <label for="c-name">نام و نام خانوادگی</label>
+              <input id="c-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="مثلاً: سارا محمدی">
+            </div>
+            <div>
+              <label for="c-email">ایمیل</label>
+              <input id="c-email" name="email" type="email" dir="ltr" maxlength="80" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div>
+              <label for="c-subject">موضوع پیام</label>
+              <select id="c-subject" name="subject">
+                <option>پشتیبانی و سوال آموزشی</option>
+                <option>سوال قبل از خرید</option>
+                <option>مشکل در حساب کاربری</option>
+                <option>پیشنهاد و انتقاد</option>
+                <option>سایر</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-msg">متن پیام</label>
+              <textarea id="c-msg" name="message" maxlength="2000" placeholder="پیام خود را با جزئیات بنویسید؛ اگر مشکل فنی است، نام دوره و مرورگر را هم بگویید."></textarea>
+            </div>
+            <p class="form-err" role="alert" hidden></p>
+            <button type="submit" class="btn">ارسال پیام</button>
+          </form>
+        </div>
+
+        <aside class="form-card" style="padding:22px;">
+          <h2 style="margin-bottom:14px;">ساعات پاسخ‌گویی</h2>
+          <p class="form-note" style="margin-bottom:14px;">تیم پشتیبانی شنبه تا پنجشنبه از ساعت ۹ تا ۲۱ آنلاین است؛ پیام‌های شبانه روز بعد صبح بررسی می‌شوند.</p>
+          <p class="form-note" style="margin-bottom:14px;">اگر سوال شما درباره درسِ یک دوره است، زیر همان ویدئو «پرسش و پاسخ» بگذارید تا مدرس و سایر دانشجوها هم ببینند — معمولاً سریع‌تر جواب می‌گیرید.</p>
+          <p class="form-note">برای مشکل‌های فنی دوره، تیکت با دپارتمان «پشتیبانی فنی» بهترین راه است؛ اگر پاسخ سوال بیش از ۱۰ دقیقه وقت بگیرد، کلاس آنلاین اختصاصی برگزار می‌کنیم.</p>
+        </aside>
+      </div>
+
+      <section class="sec-pad" id="teach">
+        <div class="page-head">
+          <h1 class="page-title" style="font-size:24px;">تدریس در <span class="g">سبزلرن</span></h1>
+          <p class="page-sub">اگر در حوزه‌ای مسلط هستید و عاشق آموزش دادن‌اید، فرم را تکمیل کنید؛ تیم آموزش با شما تماس می‌گیرد.</p>
+        </div>
+        <div class="form-card" style="max-width:720px;">
+          <form id="teach-form" novalidate>
+            <div>
+              <label for="t-name">نام و نام خانوادگی</label>
+              <input id="t-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="نام کامل خودتان">
+            </div>
+            <div>
+              <label for="t-email">ایمیل</label>
+              <input id="t-email" name="email" type="email" dir="ltr" maxlength="80" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div>
+              <label for="t-field">حوزه تخصصی پیشنهادی</label>
+              <select id="t-field" name="subject">
+                <option>درخواست تدریس — برنامه‌نویسی وب</option>
+                <option>درخواست تدریس — موبایل</option>
+                <option>درخواست تدریس — هوش مصنوعی و داده</option>
+                <option>درخواست تدریس — طراحی و UI/UX</option>
+                <option>درخواست تدریس — حوزه دیگر</option>
+              </select>
+            </div>
+            <div>
+              <label for="t-msg">سابقه و معرفی خودتان</label>
+              <textarea id="t-msg" name="message" maxlength="2000" placeholder="سابقه کاری، پروژه‌هایی که ساخته‌اید و اگر تدریس کرده‌اید موضوع آن — همراه با نمونه‌کار اگر دارید."></textarea>
+            </div>
+            <p class="form-err" role="alert" hidden></p>
+            <button type="submit" class="btn">ارسال درخواست تدریس</button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/layout.js?v=70"></script>
+  <script src="js/pages.js?v=70"></script>
+</body>
+</html>

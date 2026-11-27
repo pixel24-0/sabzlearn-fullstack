@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود | ثبت نام — سبزلرن</title>
+  <meta name="description" content="ورود یا ثبت‌نام در سبزلرن">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/auth.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ورود و ثبت‌نام | سبزلرن">
+  <meta property="og:description" content="ورود با رمز عبور یا کد تایید؛ ثبت‌نام فقط با ایمیل.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ورود و ثبت‌نام | سبزلرن">
+  <meta name="twitter:description" content="ورود با رمز عبور یا کد تایید؛ ثبت‌نام فقط با ایمیل.">
+</head>
+<body class="au-body">
+
+  <main class="au-wrap">
+    <a href="index.html" class="au-logo" aria-label="سبزلرن — صفحه اصلی"><img src="assets/img/logo.webp" alt="سبزلرن" width="180" height="68"></a>
+
+    <div class="au-stack">
+      <div class="au-card">
+
+        <!-- ============ 1) LOGIN : phone / email ============ -->
+        <form class="au-view is-open" id="v-login" data-view="login" novalidate aria-labelledby="t-login">
+          <h1 class="au-title" id="t-login">ورود به حساب کاربری</h1>
+          <p class="au-sub">هنوز ثبت نام نکرده‌اید؟ <button type="button" class="au-link" data-go="register">ثبت نام</button></p>
+
+          <label class="au-label" for="login-id">شماره موبایل یا ایمیلتان را وارد کنید</label>
+          <div class="au-field" id="f-login-id">
+            <input class="au-input" id="login-id" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" dir="rtl" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autofocus>
+            <span class="au-ic"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <div class="au-err" role="alert"></div>
+          </div>
+          <button type="submit" class="au-btn">ادامه و ورود به حساب</button>
+        </form>
+
+        <!-- ============ 2) REGISTER ============ -->
+        <form class="au-view" id="v-register" data-view="register" novalidate aria-labelledby="t-register">
+          <h1 class="au-title" id="t-register">ساخت حساب کاربری جدید</h1>
+          <p class="au-sub">قبلاً ثبت‌نام کرده‌اید؟ <button type="button" class="au-link" data-go="login">وارد شوید</button></p>
+
+          <p class="au-sub" style="margin-top:-4px">ثبت‌نام فقط با <b>ایمیل یا جیمیل</b> انجام می‌شود؛ حساب‌های قدیمی با شماره موبایل از طریق «ورود» وارد می‌شوند.</p>
+
+          <div class="au-fields">
+            <div class="au-field" id="f-reg-name">
+              <label class="sr-only" for="reg-name">نام و نام خانوادگی</label>
+              <input class="au-input" id="reg-name" name="name" type="text" autocomplete="name" placeholder="نام و نام خانوادگی" maxlength="60">
+              <span class="au-ic"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+              <div class="au-err" role="alert"></div>
+            </div>
+            <div class="au-field" id="f-reg-email">
+              <label class="sr-only" for="reg-email">ایمیل یا جیمیل</label>
+              <input class="au-input" id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" maxlength="80">
+              <span class="au-ic"><svg class="ic" aria-hidden="true"><use href="#i-d-mail"/></svg></span>
+              <div class="au-err" role="alert"></div>
+            </div>
+            <div class="au-field" id="f-reg-pass">
+              <label class="sr-only" for="reg-pass">رمز عبور</label>
+              <input class="au-input" id="reg-pass" name="password" type="password" autocomplete="new-password" dir="rtl" placeholder="رمز عبور (حداقل ۶ کاراکتر)" maxlength="64">
+              <button type="button" class="au-eye" data-eye="reg-pass" aria-label="نمایش رمز عبور"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              <div class="au-err" role="alert"></div>
+            </div>
+          </div>
+          <button type="submit" class="au-btn">تایید و عضویت</button>
+        </form>
+
+        <!-- ============ 3) OTP (5 digits) ============ -->
+        <form class="au-view" id="v-otp" data-view="otp" novalidate aria-labelledby="t-otp">
+          <button type="button" class="au-back" data-back aria-label="بازگشت"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <h1 class="au-title" id="t-otp">کد تایید را وارد کنید</h1>
+          <p class="au-otp-meta">کد به <span class="au-num" id="otp-to"></span> ارسال شد <span id="otp-via"></span></p>
+          <p class="au-otp-meta au-timer" id="otp-timer-row" style="margin-top:0">دریافت نکردید؟ <b id="otp-timer">۰۲:۰۰</b></p>
+          <button type="button" class="au-link au-resend" id="otp-resend">ارسال مجدد کد</button>
+
+          <div class="au-otp" id="otp-boxes" role="group" aria-label="کد تایید ۵ رقمی">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" placeholder="-" aria-label="رقم ۱">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="-" aria-label="رقم ۲">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="-" aria-label="رقم ۳">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="-" aria-label="رقم ۴">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="-" aria-label="رقم ۵">
+          </div>
+          <div class="au-err" id="otp-err" role="alert" style="text-align:center"></div>
+          <button type="button" class="au-demo" id="otp-demo" title="پر کردن خودکار"><span id="otp-demo-label">نسخه نمایشی (بدون پیامک) — کد شما: </span><b id="otp-demo-code"></b></button>
+          <button type="submit" class="au-btn" id="otp-submit">تایید و ورود</button>
+          <div class="au-row" id="otp-alt" style="justify-content:center">
+            <button type="button" id="otp-to-pass">ورود با رمز عبور</button>
+          </div>
+        </form>
+
+        <!-- ============ 4) PASSWORD login ============ -->
+        <form class="au-view" id="v-pass" data-view="pass" novalidate aria-labelledby="t-pass">
+          <button type="button" class="au-back" data-back aria-label="بازگشت"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <h1 class="au-title" id="t-pass">ورود با رمز عبور</h1>
+          <p class="au-sub" id="pass-who">&nbsp;</p>
+          <input type="text" name="username" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" id="pass-user">
+          <div class="au-fields">
+            <div class="au-field" id="f-pass">
+              <label class="sr-only" for="pass-input">رمز عبور</label>
+              <input class="au-input" id="pass-input" name="password" type="password" autocomplete="current-password" dir="rtl" placeholder="رمز عبور" maxlength="64">
+              <button type="button" class="au-eye" data-eye="pass-input" aria-label="نمایش رمز عبور"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              <div class="au-err" role="alert"></div>
+            </div>
+          </div>
+          <button type="submit" class="au-btn">ورود به حساب</button>
+          <div class="au-row">
+            <button type="button" id="pass-to-otp">ورود با کد تایید</button>
+            <button type="button" id="pass-forgot">فراموشی رمز عبور</button>
+          </div>
+        </form>
+
+        <!-- ============ 5) NEW PASSWORD (after reset OTP) ============ -->
+        <form class="au-view" id="v-newpass" data-view="newpass" novalidate aria-labelledby="t-newpass">
+          <h1 class="au-title" id="t-newpass">رمز عبور جدید</h1>
+          <p class="au-sub">یک رمز عبور جدید برای حساب خودتان انتخاب کنید.</p>
+          <input type="text" name="username" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" id="newpass-user">
+          <div class="au-fields">
+            <div class="au-field" id="f-np1">
+              <label class="sr-only" for="np1">رمز عبور جدید</label>
+              <input class="au-input" id="np1" type="password" autocomplete="new-password" dir="rtl" placeholder="رمز عبور جدید (حداقل ۶ کاراکتر)" maxlength="64">
+              <button type="button" class="au-eye" data-eye="np1" aria-label="نمایش رمز عبور"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              <div class="au-err" role="alert"></div>
+            </div>
+            <div class="au-field" id="f-np2">
+              <label class="sr-only" for="np2">تکرار رمز عبور</label>
+              <input class="au-input" id="np2" type="password" autocomplete="new-password" dir="rtl" placeholder="تکرار رمز عبور" maxlength="64">
+              <span class="au-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <div class="au-err" role="alert"></div>
+            </div>
+          </div>
+          <button type="submit" class="au-btn">ثبت رمز و ورود</button>
+        </form>
+
+        <!-- ============ 7) ALREADY SIGNED IN ============ -->
+        <div class="au-view" id="v-already" data-view="already">
+          <h1 class="au-title">قبلاً وارد شده‌اید</h1>
+          <p class="au-sub">با حساب <b id="al-name"></b> وارد هستید.</p>
+          <a class="au-btn" id="al-continue" href="index.html" style="text-decoration:none">ادامه</a>
+          <div class="au-row" style="justify-content:center"><button type="button" id="al-switch">خروج و ورود با حساب دیگر</button></div>
+        </div>
+
+        <!-- ============ 6) DONE ============ -->
+        <div class="au-view" id="v-done" data-view="done" role="status" aria-live="polite">
+          <div class="au-done">
+            <div class="au-done-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h1 class="au-title" id="done-title">خوش آمدی!</h1>
+            <p class="au-sub">در حال انتقال به صفحه‌ی مورد نظر…</p>
+            <a class="au-link" id="done-link" href="index.html" style="display:inline-block;margin-top:12px;font-size:12.5px">اگر منتقل نشدی، اینجا بزن</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="au-note">با عضویت در سایت، <a href="index.html#info">قوانین</a> و شرایط سبزلرن را پذیرفته‌اید.</p>
+  </main>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/auth.js?v=70"></script>
+</body>
+</html>

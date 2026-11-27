@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل کاربری — سبزلرن</title>
+  <meta name="description" content="پنل کاربری سبزلرن — دوره‌ها، سفارش‌ها، لایسنس‌ها، تیکت‌ها، سوالات و تراکنش‌های من">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#efefef">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* apply the saved theme before first paint (no light→dark flash) */
+    try { if (localStorage.getItem("sabz_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/dashboard.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="پنل کاربری | سبزلرن">
+  <meta property="og:description" content="دوره‌های من، سفارش‌ها، لایسنس‌ها، تیکت‌ها و تنظیمات حساب.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="پنل کاربری | سبزلرن">
+  <meta name="twitter:description" content="دوره‌های من، سفارش‌ها، لایسنس‌ها، تیکت‌ها و تنظیمات حساب.">
+</head>
+<body class="db-body">
+  <a class="skip-link" href="#db-main">پرش به محتوای اصلی</a>
+
+  <div class="db-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="db-side" id="db-side" aria-label="منوی پنل کاربری">
+      <div class="db-side-in">
+        <div class="db-side-top">
+          <a href="index.html" class="db-logo" aria-label="سبزلرن — صفحه اصلی"><img src="assets/img/logo.webp" alt="سبزلرن" width="118" height="44"></a>
+          <button type="button" class="db-ibtn db-side-close" id="db-side-close" aria-label="بستن منو"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="db-user" id="db-user"></div>
+
+        <p class="db-nav-h">دسته‌بندی سریع</p>
+        <nav class="db-nav" id="db-nav" aria-label="دسته‌بندی سریع"></nav>
+
+        <p class="db-nav-h">سبزلرن پرمیوم — به‌زودی</p>
+        <nav class="db-nav" id="db-nav-soon" aria-label="امکانات پرمیوم"></nav>
+
+        <a href="index.html" class="db-back"><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>بازگشت به سبزلرن</a>
+      </div>
+    </aside>
+    <div class="db-scrim" id="db-scrim"></div>
+
+    <!-- ================= CONTENT COLUMN ================= -->
+    <div class="db-col">
+      <header class="db-top">
+        <button type="button" class="db-ibtn db-burger" id="db-burger" aria-label="باز کردن منو" aria-controls="db-side" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+
+        <form class="db-search" id="db-search" role="search" action="courses.html" method="get">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="db-q">جستجوی دوره</label>
+          <input id="db-q" name="q" type="search" placeholder="جستجو در دوره‌ها..." autocomplete="off" maxlength="60">
+        </form>
+
+        <div class="db-date" id="db-date" title="تاریخ امروز"></div>
+
+        <div class="db-top-actions">
+          <div class="db-pop-wrap">
+            <button type="button" class="db-ibtn" id="db-bell" aria-label="اعلان‌ها" aria-haspopup="true" aria-expanded="false" aria-controls="db-bell-pop"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+            <div class="db-pop" id="db-bell-pop" role="region" aria-label="اعلان‌ها">
+              <b>اعلان‌ها</b>
+              <div class="db-pop-empty"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>اعلان جدیدی ندارید</div>
+            </div>
+          </div>
+          <a href="cart.html" class="db-ibtn cart-btn" aria-label="سبد خرید"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-badge" aria-hidden="true">۰</span></a>
+          <button type="button" class="db-ibtn" id="db-theme" aria-label="تغییر حالت شب و روز" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+      </header>
+
+      <main class="db-main" id="db-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="db-modal-root"></div>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/dashboard.js?v=70"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محصولات آموزشی | همه دوره ها — سبزلرن</title>
+  <meta name="description" content="همه دوره‌های آموزشی سبزلرن با فیلتر دسته‌بندی، سطح و قیمت">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="دوره‌های آموزشی سبزلرن">
+  <meta property="og:description" content="فهرست همه‌ی دوره‌ها با فیلتر دسته‌بندی، سطح، قیمت و مرتب‌سازی.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="دوره‌های آموزشی سبزلرن">
+  <meta name="twitter:description" content="فهرست همه‌ی دوره‌ها با فیلتر دسته‌بندی، سطح، قیمت و مرتب‌سازی.">
+</head>
+<body data-layout="site" data-page="courses">
+
+  <main class="courses-main">
+    <div class="container">
+
+      <!-- ======= PAGE HEAD ======= -->
+      <div class="page-head">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">سبزلرن</a>
+          <svg class="ic"><use href="#i-arrow-l"/></svg>
+          <b>محصولات آموزشی</b>
+        </nav>
+        <h1 class="page-title">محصولات <span class="g">آموزشی</span> سبزلرن</h1>
+        <p class="page-sub">همه دوره‌های پروژه‌محور سبزلرن؛ فیلتر کن، مقایسه کن و مسیر یادگیریت رو شروع کن.</p>
+      </div>
+
+      <!-- ======= SEARCH + SORT BAR ======= -->
+      <div class="courses-bar">
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="text" id="course-search" placeholder="جستجو در عنوان دوره‌ها و اساتید…" aria-label="جستجوی دوره">
+        </div>
+        <div class="bar-side">
+          <button type="button" class="filter-toggle" id="filter-toggle">
+            <svg class="ic"><use href="#i-filter"/></svg>فیلترها
+          </button>
+          <label class="sort-label">مرتب‌سازی:</label>
+          <select id="course-sort" aria-label="مرتب‌سازی دوره‌ها">
+            <option value="new">جدیدترین</option>
+            <option value="popular">پرمخاطب‌ترین</option>
+            <option value="cheap">ارزان‌ترین</option>
+            <option value="expensive">گران‌ترین</option>
+            <option value="rate">بیشترین امتیاز</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ======= LAYOUT: SIDEBAR + GRID ======= -->
+      <div class="courses-layout">
+
+        <!-- filter sidebar -->
+        <aside class="filters" id="filters">
+          <div class="f-box">
+            <h4 class="f-title"><svg class="ic"><use href="#i-grid"/></svg>دسته بندی</h4>
+            <ul class="f-list" id="filter-cats"></ul>
+          </div>
+
+          <div class="f-box">
+            <h4 class="f-title"><svg class="ic"><use href="#i-tag"/></svg>نوع دوره</h4>
+            <ul class="f-list" id="filter-type">
+              <li><button type="button" class="f-item is-active" data-type="all">همه دوره‌ها</button></li>
+              <li><button type="button" class="f-item" data-type="free">رایگان</button></li>
+              <li><button type="button" class="f-item" data-type="paid">نقدی</button></li>
+            </ul>
+          </div>
+
+          <div class="f-box">
+            <h4 class="f-title"><svg class="ic"><use href="#i-star"/></svg>سطح دوره</h4>
+            <ul class="f-list" id="filter-levels"></ul>
+          </div>
+
+          <button type="button" class="f-reset" id="filter-reset">
+            <svg class="ic"><use href="#i-x"/></svg>حذف همه فیلترها
+          </button>
+        </aside>
+
+        <!-- results -->
+        <section class="courses-result">
+          <div class="result-head">
+            <p class="result-count" id="result-count"></p>
+            <p class="result-tags" id="result-tags"></p>
+          </div>
+          <div class="course-grid is-3col" id="courses-grid"></div>
+          <div class="empty-cart is-hidden" id="courses-empty">
+            <div class="ec-icon"><svg class="ic"><use href="#i-search"/></svg></div>
+            <h3>دوره‌ای با این فیلترها پیدا نشد!</h3>
+            <p>می‌تونی فیلترها رو عوض کنی یا عبارت دیگه‌ای جستجو کنی؛ یا از میان همه دوره‌های سبزلرن انتخاب کن.</p>
+            <div class="ec-acts">
+              <button type="button" class="ec-ghost" id="courses-clear">پاک کردن فیلترها</button>
+              <a href="courses.html" class="auth-submit">مشاهده همه دوره‌ها</a>
+            </div>
+          </div>
+          <div class="load-more" id="load-more-wrap">
+            <button type="button" class="load-more-btn" id="load-more">
+              نمایش دوره‌های بیشتر
+              <svg class="ic"><use href="#i-chev"/></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/layout.js?v=70"></script>
+  <script src="js/courses.js?v=70"></script>
+</body>
+</html>

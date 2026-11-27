@@ -1,0 +1,219 @@
+/* =====================================================
+   SabzLearn — Auth pages (login · register · OTP)
+   Matches the reference: logo · white card on a green tab ·
+   48px fields · dark primary button · 5 OTP boxes.
+   Needs base.css (tokens, fonts, .ic, toasts).
+   ===================================================== */
+.au-body { background: var(--bg); min-height: 100vh; min-height: 100dvh; display: flex; }
+
+.au-wrap {
+  margin: auto;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.au-logo { display: inline-flex; }
+.au-logo img { height: 68px; width: auto; }
+
+/* green tab peeking out behind the white card */
+.au-stack { position: relative; width: 100%; max-width: 320px; margin-top: 40px; }
+.au-stack::before {
+  content: "";
+  position: absolute;
+  top: -16px; right: -14px; left: -14px;
+  height: 100px;
+  background: var(--green);
+  border-radius: 14px;
+}
+.au-card {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 28px 28px;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.05);
+}
+
+.au-view { display: none; }
+.au-view.is-open { display: block; animation: auIn 0.32s ease both; }
+@keyframes auIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.au-title { font-size: 18px; font-weight: 800; color: #222; text-align: center; line-height: 1.7; margin: 0; }
+.au-sub { font-size: 12.5px; color: #555; text-align: center; line-height: 1.9; margin: 10px 0 0; }
+.au-sub b { color: #222; font-weight: 700; }
+.au-link { color: var(--green); font-weight: 700; cursor: pointer; background: none; padding: 0 6px; margin: -4px -6px; display: inline-flex; align-items: center; min-height: 32px; font-size: inherit; }
+.au-link:hover { color: var(--green-dark); }
+/* logout / switch-account button in the authed greeting — proper tap size */
+#al-switch { background: none; border: 0; color: #777; font: inherit; font-size: 12.5px; cursor: pointer; padding: 0 8px; margin: -4px -8px; display: inline-flex; align-items: center; min-height: 32px; border-radius: 8px; transition: color .2s; }
+#al-switch:hover { color: var(--green); }
+
+.au-label { display: block; font-size: 12px; color: #333; margin: 40px 0 12px; }
+.au-form { margin-top: 0; }
+.au-fields { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+
+.au-field { position: relative; }
+.au-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0 16px 0 44px;
+  font: inherit;
+  font-size: 13px;
+  color: #222;
+  text-align: right;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.au-input::placeholder { color: #a3a3a3; }
+.au-input:hover { border-color: #d6d6d6; }
+.au-input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(30, 179, 91, 0.14); }
+.au-field.is-err .au-input { border-color: #e05555; box-shadow: 0 0 0 3px rgba(224, 85, 85, 0.1); }
+.au-ic, .au-eye {
+  position: absolute;
+  left: 14px; top: 24px;
+  transform: translateY(-50%);
+  color: #9a9a9a;
+  display: inline-flex;
+}
+.au-ic { pointer-events: none; }
+.au-ic .ic, .au-eye .ic { font-size: 18px; stroke-width: 1.7; }
+.au-eye { cursor: pointer; width: 32px; height: 32px; left: 8px; padding: 0; margin: 0; border-radius: 8px; background: none; align-items: center; justify-content: center; }
+.au-eye:hover, .au-eye.is-on { color: var(--green); }
+.au-input:focus ~ .au-ic { color: var(--green); }
+.au-err { color: #d94848; font-size: 11.5px; line-height: 1.8; padding: 5px 4px 0; min-height: 0; }
+.au-err:empty { display: none; }
+
+.au-btn {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin-top: 32px;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+}
+.au-btn:hover { background: #000; }
+.au-btn:active { transform: scale(0.985); }
+.au-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.au-btn.is-loading { color: transparent; pointer-events: none; }
+.au-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: auSpin 0.7s linear infinite;
+}
+@keyframes auSpin { to { transform: rotate(360deg); } }
+
+.au-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; font-size: 12px; }
+.au-row button { font-size: 12px; color: #6a6a6a; background: none; padding: 2px 0; }
+.au-row button:hover { color: var(--green); }
+
+.au-back {
+  position: absolute;
+  top: 18px; left: 16px;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  color: #9a9a9a;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.au-back:hover { background: #f4f4f4; color: #222; }
+.au-back .ic { font-size: 18px; stroke-width: 1.8; }
+
+/* ---- OTP ---- */
+.au-otp-meta { font-size: 12.5px; color: #444; text-align: center; margin: 12px 0 0; line-height: 2; }
+.au-otp-meta .au-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.au-timer b { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
+.au-otp { display: flex; justify-content: center; gap: 10px; direction: ltr; margin-top: 32px; }
+.au-otp input {
+  width: 40px; height: 40px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #222;
+  padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.au-otp input::placeholder { color: #c4c4c4; font-weight: 400; }
+.au-otp input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(30, 179, 91, 0.14); }
+.au-otp input.is-filled { border-color: #bfe7cf; background: #f6fcf8; }
+.au-otp.is-err input { border-color: #e05555; animation: auShake 0.35s; }
+@keyframes auShake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.au-demo {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  background: var(--green-soft);
+  color: #17803f;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.au-demo b { font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.au-resend { display: none; margin: 4px auto 0; font-size: 12.5px; }
+
+/* ---- done ---- */
+.au-done { text-align: center; padding: 8px 0 4px; }
+.au-done-ic {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  animation: auPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.au-done-ic .ic { font-size: 34px; stroke-width: 2.2; }
+@keyframes auPop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.au-note { margin: 24px 0 0; font-size: 12px; color: #444; text-align: center; line-height: 2; }
+.au-note a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(30, 179, 91, 0.4); }
+
+@media (max-width: 380px) {
+  .au-card { padding: 26px 20px 24px; }
+  .au-otp { gap: 7px; }
+  .au-otp input { width: 38px; }
+}
+
+.au-banner { margin: 20px 0 0; max-width: 320px; background: #fff4f4; color: #c24141; border: 1px solid #f3c9c9; border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 2; text-align: center; }
+
+/* staff shortcut on the «already signed in» view */
+.au-btn-ghost {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #222;
+  border: 1.5px solid #d9d9d9;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.au-btn-ghost:hover { border-color: var(--green, #2fbf62); color: var(--green, #2fbf62); }
+.au-btn-ghost:active { transform: scale(0.985); }
+

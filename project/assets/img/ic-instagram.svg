@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="ig" cx="0.25" cy="1.1" r="1.35">
+      <stop offset="0" stop-color="#FDF497"/>
+      <stop offset="0.25" stop-color="#F9CE34"/>
+      <stop offset="0.45" stop-color="#EE2A7B"/>
+      <stop offset="0.75" stop-color="#6228D7"/>
+      <stop offset="1" stop-color="#4A20A8"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="url(#ig)"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26.5" y="26.5" width="47" height="47" rx="13.5"/>
+    <circle cx="50" cy="50" r="11.8"/>
+  </g>
+  <circle cx="66.8" cy="33.6" r="4" fill="#fff"/>
+</svg>

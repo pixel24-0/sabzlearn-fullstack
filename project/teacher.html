@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه مدرس — سبزلرن</title>
+  <meta name="description" content="صفحه مدرسین سبزلرن">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="پروفایل مدرس | سبزلرن">
+  <meta property="og:description" content="بایو، تخصص‌ها و دوره‌های مدرس.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="پروفایل مدرس | سبزلرن">
+  <meta name="twitter:description" content="بایو، تخصص‌ها و دوره‌های مدرس.">
+</head>
+<body data-layout="site" data-page="teacher">
+
+  <main class="teacher-main">
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="مسیر صفحه" id="crumb">
+        <a href="index.html">سبزلرن</a>
+        <svg class="ic"><use href="#i-arrow-l"/></svg>
+        <a href="courses.html">دوره های آموزشی</a>
+        <svg class="ic"><use href="#i-arrow-l"/></svg>
+        <b id="crumb-name">…</b>
+      </nav>
+
+      <!-- ======= TEACHER LAYOUT ======= -->
+      <div class="teacher-layout">
+        <!-- sidebar profile -->
+        <aside class="teacher-side" id="teacher-side"></aside>
+
+        <!-- main -->
+        <div class="teacher-body">
+          <section class="c-block support-box">
+            <h3 class="cb-title"><svg class="ic"><use href="#i-head"/></svg>پشتیبانی</h3>
+            <p class="cb-text" id="support-text"></p>
+          </section>
+
+          <section class="c-block">
+            <h3 class="cb-title"><svg class="ic"><use href="#i-book"/></svg>دوره های این مدرس</h3>
+            <div class="course-grid is-3col" id="teacher-grid"></div>
+            <div class="empty-cart is-hidden" id="teacher-empty">
+              <div class="ec-icon"><svg class="ic"><use href="#i-book"/></svg></div>
+              <h3>دوره‌ای برای این مدرس پیدا نشد</h3>
+              <p>از میان همه محصولات آموزشی سبزلرن انتخاب کن.</p>
+              <a href="courses.html" class="auth-submit">مشاهده دوره‌ها</a>
+            </div>
+          </section>
+
+          <section class="c-block">
+            <h3 class="cb-title"><svg class="ic"><use href="#i-edit"/></svg>نظرات دانشجویان</h3>
+            <div class="login-note">
+              <svg class="ic"><use href="#i-info"/></svg>
+              <span>برای ثبت نظر باید وارد حساب کاربری بشی.</span>
+              <a href="login.html?next=teacher.html" class="ln-link">ورود | ثبت نام</a>
+            </div>
+            <div class="comments-list" id="teacher-comments"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/layout.js?v=70"></script>
+  <script src="js/teacher.js?v=70"></script>
+</body>
+</html>

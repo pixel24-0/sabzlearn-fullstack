@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درگاه پرداخت آزمایشی — سبزلرن</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <style>
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: linear-gradient(135deg, #eef2f1, #e3ece8); padding: 16px; }
+    .gw { width: 100%; max-width: 420px; background: #fff; border-radius: 20px;
+          box-shadow: 0 12px 40px rgba(0,0,0,.12); overflow: hidden; }
+    .gw-head { background: #0d5c46; color: #fff; padding: 18px 22px;
+               display: flex; align-items: center; justify-content: space-between; }
+    .gw-head b { font-size: 1.05rem; }
+    .gw-head span { font-size: .72rem; opacity: .85; }
+    .gw-body { padding: 22px; }
+    .gw-row { display: flex; justify-content: space-between; padding: 10px 0;
+              border-bottom: 1px dashed #e4e8e6; font-size: .92rem; }
+    .gw-row span:first-child { color: #6b7772; }
+    .gw-row b { direction: ltr; }
+    .gw-note { margin-top: 14px; background: #fff7e8; border: 1px solid #f0dfb8;
+               border-radius: 12px; padding: 12px 14px; font-size: .8rem; color: #7a5c1e; line-height: 1.9; }
+    .gw-acts { display: flex; gap: 10px; margin-top: 20px; }
+    .gw-btn { flex: 1; padding: 12px 10px; border: 0; border-radius: 12px; cursor: pointer;
+              font-family: inherit; font-size: .95rem; font-weight: 700; transition: .15s; }
+    .gw-btn:disabled { opacity: .6; cursor: wait; }
+    .gw-pay { background: #16a34a; color: #fff; }
+    .gw-pay:hover { background: #15803d; }
+    .gw-cancel { background: #f1f5f3; color: #444; }
+    .gw-cancel:hover { background: #e3e9e6; }
+    .gw-err { margin-top: 12px; color: #b91c1c; font-size: .82rem; text-align: center; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <main class="gw" aria-label="درگاه پرداخت آزمایشی">
+    <div class="gw-head">
+      <b>درگاه پرداخت آزمایشی</b>
+      <span>SANDBOX — پذیرندگی سبزلرن</span>
+    </div>
+    <div class="gw-body">
+      <div class="gw-row"><span>پذیرنده</span><span>سبزلرن</span></div>
+      <div class="gw-row"><span>مبلغ قابل پرداخت</span><b id="gw-amount">— تومان</b></div>
+      <div class="gw-row"><span>کد سفارش</span><b id="gw-order">—</b></div>
+      <div class="gw-row"><span>شناسه تراکنش (authority)</span><b id="gw-auth">—</b></div>
+      <div class="gw-note">
+        این صفحه یک <b>شبیه‌ساز درگاه بانکی</b> است تا کل چرخه‌ی پرداخت بدون نیاز به اعتبار واقعی قابل تست باشد:
+        با «پرداخت» کال‌بک تایید به سرور برمی‌گردد و سفارش نهایی می‌شود؛ با «انصراف» پرداخت لغو می‌شود.
+        اتصال درگاه واقعی با پیاده‌سازی adapter در <span dir="ltr">api/payments.py</span> انجام می‌شود.
+      </div>
+      <div class="gw-acts">
+        <button type="button" class="gw-btn gw-pay" id="gw-pay" disabled>پرداخت موفق</button>
+        <button type="button" class="gw-btn gw-cancel" id="gw-cancel" disabled>انصراف</button>
+      </div>
+      <p class="gw-err" id="gw-err" role="alert"></p>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      var code = new URLSearchParams(location.search).get("pay") || "";
+      var back = "cart.html";   /* wallet recharges switch this to account.html */
+      var $ = function (id) { return document.getElementById(id); };
+      var busy = false;
+
+      function err(msg) { $("gw-err").textContent = msg || ""; }
+
+      /* the bridge decides "online" after its async ping — wait for it */
+      var tries = 0;
+      function whenOnline(cb) {
+        if (App.api && App.api.online()) { cb(); return; }
+        if (++tries > 20) {
+          err("اتصال به سرور برقرار نشد؛ بک‌اند جنگو را اجرا کنید و از سبد خرید وارد شوید.");
+          return;
+        }
+        setTimeout(function () { whenOnline(cb); }, 300);
+      }
+
+      whenOnline(function () {
+        $("gw-pay").disabled = false;
+        $("gw-cancel").disabled = false;
+        App.api.payStatus(code).then(function (res) {
+          if (!res.ok) { err((res.data && res.data.error) || "پرداخت پیدا نشد."); return; }
+          var p = res.data.payment;
+          /* wallet recharges return to the dashboard, order payments to the cart */
+          back = p.order ? "cart.html" : "account.html";
+          $("gw-amount").textContent = Number(p.amount).toLocaleString("fa-IR") + " تومان";
+          $("gw-order").textContent = p.order || "شارژ کیف پول";
+          $("gw-auth").textContent = p.authority || "—";
+          if (p.status !== "pending") {
+            err("این پرداخت در وضعیت «" + p.status + "» است و قابل پرداخت نیست.");
+            $("gw-pay").disabled = true;
+            $("gw-cancel").disabled = true;
+          }
+        });
+      });
+
+      function done(url) {
+        if (busy) return;
+        busy = true;
+        $("gw-pay").disabled = true;
+        $("gw-cancel").disabled = true;
+        setTimeout(function () { location.href = url; }, 500);
+      }
+
+      $("gw-pay").addEventListener("click", function () {
+        App.api.payStatus(code).then(function (res) {
+          if (!res.ok) { err("پرداخت پیدا نشد."); return; }
+          if (!res.data.payment.order) back = "account.html";
+          var auth = res.data.payment.authority;
+          App.api.payCallback(code, auth).then(function (r2) {
+            if (r2.ok) done(back + "?paid=" + encodeURIComponent(code));
+            else err((r2.data && r2.data.error) || "پرداخت تایید نشد.");
+          });
+        });
+      });
+
+      $("gw-cancel").addEventListener("click", function () {
+        App.api.payCancel(code).then(function () {
+          done(back + "?canceled=1");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

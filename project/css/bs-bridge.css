@@ -1,0 +1,227 @@
+/* =====================================================
+   SabzLearn — Bootstrap bridge (RTL)  v2
+   Bootstrap layers vendored locally and loaded on every page:
+     1. bootstrap-grid.rtl.min.css      (container/row/col, 576/768/992/1200)
+     2. bootstrap-utilities.rtl.min.css (display/flex/spacing/text utilities)
+   Both are reboot-free, so the custom design system stays intact.
+   This file carries the cross-page responsive polish on top.
+   ===================================================== */
+
+/* ---------- viewport guard (belt & braces with base.css) ---------- */
+html { overflow-x: clip; }
+
+/* ---------- containers get roomier padding on small screens ---------- */
+@media (max-width: 575.98px) {
+  .container { padding: 0 16px; }
+}
+
+/* ---------- fluid hero heading (Part 7: clamp instead of stacked media rules) ---------- */
+@media (max-width: 1120px) {
+  .hero-title { font-size: clamp(24px, 3.85vw + 2px, 34px); }
+}
+
+/* ---------- flexible children never force their parent wider ---------- */
+.course-card, .article-card, .review-card, .c-card, .stat, .f-col,
+.banner, .info-card, .db-stat, .ib-card, .t-card {
+  min-width: 0;
+}
+
+/* ---------- panels: tables scroll instead of stretching ---------- */
+.db-tw { -webkit-overflow-scrolling: touch; }
+
+/* ---------- carousels: touch scrolling on mobile ---------- */
+.carousel { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+
+/* ---------- forms never overflow their card ---------- */
+.au-card input, .au-card button, .db-card input, .db-card select, .db-card textarea {
+  max-width: 100%;
+}
+
+/* ---------- long words / codes wrap instead of overflowing ---------- */
+.db-code, .cd-desc, .c-desc, .a-meta, .db-note {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ---------- fluid section/page titles below their breakpoints (Part 8) ---------- */
+@media (max-width: 700px) {
+  .sec-head h2 { font-size: clamp(17px, 4.4vw, 20px); }
+}
+@media (max-width: 992px) {
+  .page-title { font-size: clamp(18px, 2.9vw, 21px); }
+}
+
+/* ---------- 404 hero uses dynamic viewport height ---------- */
+.p404 { min-height: 60dvh; }
+
+/* ---------- Bootstrap grid gap defaults match the design rhythm ---------- */
+.row { --bs-gutter-x: 16px; }
+
+/* =====================================================
+   DESIGN SYSTEM v2 — premium polish layer (cycle 11)
+   Same token names, retuned values; additive details only.
+   ===================================================== */
+:root {
+  /* layered, low-alpha shadows (soft rise, no muddy gray) */
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 2px 4px rgba(16, 24, 40, 0.04), 0 14px 32px -6px rgba(16, 24, 40, 0.13);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --ring: 0 0 0 4px rgba(30, 179, 91, 0.13);
+  /* radius + motion tokens (documented scale) */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* category/content cards deepen their shadow when they lift
+   (parity with .course-card which already does this) */
+.c-card { transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
+.c-card:hover { box-shadow: var(--shadow-lg); }
+
+/* retiming: existing transitions keep their properties, get the premium easing */
+.btn, .icon-btn, .cart-btn, .c-card, .course-card, .article-card, .review-card,
+.au-btn, .au-link, #al-switch, .f-col, .t-row, .row-cover, .b-item {
+  transition-timing-function: var(--ease-out);
+}
+
+/* premium details: brand selection color, no tap flash, thin quiet scrollbars */
+::selection { background: rgba(30, 179, 91, 0.16); }
+body { -webkit-tap-highlight-color: transparent; }
+* { scrollbar-width: thin; scrollbar-color: #d6d6d6 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d6d6d6; border-radius: 999px; border: 2px solid #f7f7f7; }
+::-webkit-scrollbar-thumb:hover { background: #c2c2c2; }
+
+/* tabular numerals for prices — digits align in mixed fa/en amounts */
+.price, .p-price, .pc-price, .row-price, .price-block, .price-card {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   UX LAYER (cycle 13) — interaction depth
+   ===================================================== */
+
+/* sticky header (72–100px) must not cover anchor jumps */
+html { scroll-padding-top: 92px; }
+
+/* whole course card becomes clickable via stretched title link;
+   cover / teacher / add-cart stay above it and keep their own targets */
+.course-card { position: relative; }
+.course-card .c-title::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.course-card .cover, .course-card .c-teacher, .course-card .add-cart { position: relative; z-index: 2; }
+
+/* tactile press feedback on controls without one yet */
+.btn:active, .au-btn:active, .icon-btn:active, .cart-btn:active,
+.load-more-btn:active, .db-btn:active, .mm-cat:active, .f-item:active,
+.back-top:active, .ec-ghost:active { transform: translateY(1px) scale(0.98); }
+
+/* back-to-top (RTL: bottom-left corner, clear of the toast stack) */
+.back-top {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  z-index: 1000;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #fff; color: var(--green);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out),
+    visibility 0.25s, color 0.2s, background 0.2s;
+}
+.back-top.is-show { opacity: 1; visibility: visible; transform: none; }
+.back-top:hover { background: var(--green); color: #fff; }
+.back-top .ic { font-size: 22px; stroke-width: 2.2; transform: rotate(180deg); }
+
+/* empty-state actions: instant reset + browse-all, side by side */
+.ec-acts { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.ec-acts .auth-submit { margin-top: 0; }
+.ec-ghost {
+  background: none; border: 1.5px solid var(--line); color: var(--text-2);
+  border-radius: 30px; padding: 9px 20px; font: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; min-height: 40px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.ec-ghost:hover { border-color: var(--green); color: var(--green); }
+
+/* =====================================================
+   MEGA MENU v2 (cycle 14) — sub-panel redesign
+   Rows distribute over the full panel height (no dead
+   space); real course rows with cover, meta and reveal arrow.
+   ===================================================== */
+.drop.mega { max-height: calc(100dvh - 130px); overflow-y: auto; scrollbar-width: thin; }
+
+.mega-sub { padding: 12px; gap: 0; }
+.mega-sub-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 6px 10px; margin-bottom: 8px;
+  border-bottom: 1px solid #e9ebe9;
+}
+.mega-sub-head b { font-size: 14px; font-weight: 800; color: var(--text); }
+.mega-count {
+  font-size: 11.5px; font-weight: 700; color: var(--green);
+  background: var(--green-soft); padding: 3px 10px; border-radius: 999px;
+}
+.mega-sub-list { flex: 1; display: grid; grid-auto-rows: minmax(46px, 1fr); gap: 2px; align-content: stretch; }
+.mega-sub-list a.mega-course {
+  display: flex !important; align-items: center; gap: 10px !important;
+  padding: 6px 8px !important; border-radius: 12px !important;
+  white-space: normal;
+}
+.mega-sub-list a.mega-course:hover { background: #fff !important; box-shadow: var(--shadow-sm); }
+.mega-course img, .mc-thumb {
+  width: 56px; height: 32px; object-fit: cover; border-radius: 8px; flex: none;
+}
+.mc-thumb {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--green-soft); color: var(--green); font-size: 15px;
+}
+.mc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mc-t {
+  font-size: 13.5px !important; font-weight: 600; color: #3a3a3a;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color 0.18s;
+}
+.mc-meta { font-size: 11px; color: var(--muted); }
+.mc-go {
+  flex: none; font-size: 13px; stroke-width: 2.2; color: var(--green);
+  opacity: 0; transform: translateX(4px);
+  transition: opacity 0.18s, transform 0.18s;
+}
+.mega-course:hover .mc-t { color: var(--green) !important; }
+.mega-course:hover .mc-go { opacity: 1; transform: none; }
+
+/* "all courses" footer link — brand green instead of foreign blue */
+.mega-all { color: var(--green) !important; }
+.mega-all:hover { background: var(--green-soft) !important; color: var(--green-dark) !important; }
+
+/* =====================================================
+   MOBILE MENU (cycle 15) — scroll safety on any device
+   + category chips matching the redesigned mega panel
+   ===================================================== */
+
+/* fixed 760px cap + overflow:hidden made links unreachable on
+   short screens (landscape phones); dvh cap + inner scroll fix it */
+.mobile-menu.is-open { max-height: calc(100dvh - 73px); overflow-y: auto; scrollbar-width: thin; }
+.mobile-menu ul { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.mm-cats { padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+
+/* lock page scroll while the menu sheet is open */
+body.mm-lock { overflow: hidden; }
+
+/* chip: icon + name + course count, tap-friendly height.
+   .mobile-menu a { display:block } (0,1,1) beats .mm-cat (0,1,0) —
+   re-assert flex with matched specificity + drop the dashed divider */
+.mobile-menu .mm-cat {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+  border-bottom: 0;
+}
+.mobile-menu .mm-cat .mmc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mobile-menu .mm-cat .mmc-name {
+  font-size: 12.5px; font-weight: 600; color: #3c3c3c;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mobile-menu .mm-cat .mmc-n { font-size: 10.5px; color: var(--muted); }
+.mm-cat:hover { background: #eef2ee; }

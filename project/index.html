@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبزلرن | آموزش برنامه نویسی</title>
+  <meta name="description" content="آموزش برنامه نویسی به سبک حرفه‌ای — سبزلرن">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="سبزلرن — آموزش برنامه‌نویسی وب">
+  <meta property="og:description" content="دوره‌های تخصصی برنامه‌نویسی، طراحی وب و فناوری؛ از صفر تا استخدام با پروژه‌های واقعی.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="سبزلرن — آموزش برنامه‌نویسی وب">
+  <meta name="twitter:description" content="دوره‌های تخصصی برنامه‌نویسی، طراحی وب و فناوری؛ از صفر تا استخدام با پروژه‌های واقعی.">
+</head>
+<body data-layout="site" data-page="home">
+
+  <main>
+    <!-- ======= HERO ======= -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="h-line"><span class="hero-tag"><i></i><i></i><i></i><i></i>برنامه‌نویسی</span><span>رو همین امروز</span></span>
+            <span class="h-line">شروع کن و مسیر شغلی‌ات رو بساز!</span>
+          </h1>
+          <p class="hero-desc">با آموزش‌های پروژه‌محور و فارسی سبزلرن، قدم‌به‌قدم تا بازار کار در کنار تو هستیم. بدون اتلاف وقت، یاد بگیر و وارد دنیای برنامه‌نویسی شو.</p>
+          <form class="hero-search" id="hero-search">
+            <input type="text" placeholder="دنبال چه دوره‌ای میگردی؟" aria-label="جستجوی دوره">
+            <button type="submit" aria-label="جستجو"><svg class="ic"><use href="#i-search"/></svg></button>
+          </form>
+          <ul class="hero-stats">
+            <li><span><span dir="ltr">+۸۰</span> موضوع مختلف</span><svg class="ic"><use href="#i-grid"/></svg></li>
+            <li><span>آموزش ویژه بازار کار</span><svg class="ic"><use href="#i-book"/></svg></li>
+            <li><span>مجهز به هوش مصنوعی</span><svg class="ic"><use href="#i-d-bulb"/></svg></li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <img src="assets/img/hero.webp" alt="برنامه‌نویس در حال یادگیری" width="686" height="582" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <img class="hero-swirl" src="assets/img/swirl.webp" alt="" aria-hidden="true" width="172" height="196" loading="lazy">
+      <img class="hero-waves" src="assets/img/wave.svg" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ======= LATEST COURSES ======= -->
+    <section class="sec-pad" id="latest">
+      <div class="container">
+        <div class="sec-head">
+          <h2><span class="g">آخرین</span> دوره های سبزلرن</h2>
+          <div class="sec-line"></div>
+          <a href="courses.html" class="sec-link">همه دوره ها<svg class="ic"><use href="#i-arrow-l"/></svg></a>
+        </div>
+        <div class="course-grid" id="latest-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======= CATEGORIES ======= -->
+    <section class="sec-pad" id="cats">
+      <img class="deco deco-2" src="assets/img/wave.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="sec-head center">
+          <h2><span class="g">دسته بندی</span> دوره ها</h2>
+        </div>
+        <div class="cats-wrap">
+          <div class="carousel" id="cats-car">
+            <div class="cats-track" id="cats-track"></div>
+          </div>
+        </div>
+        <div class="cats-nav">
+          <button class="arrow-btn" id="cats-next" aria-label="بعدی"><svg class="ic"><use href="#i-arrow-r"/></svg></button>
+          <button class="arrow-btn" id="cats-prev" aria-label="قبلی"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+        </div>
+      </div>
+      <img class="deco deco-5" src="assets/img/wave.svg" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ======= NEWEST COURSES ======= -->
+    <section class="sec-pad" id="newest">
+      <img class="deco deco-6" src="assets/img/wave.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="sec-head">
+          <h2>جدید ترین <span class="g">دوره ها</span></h2>
+          <div class="sec-line"></div>
+          <div class="sec-arrows">
+            <button class="arrow-btn" id="newest-next" aria-label="بعدی"><svg class="ic"><use href="#i-arrow-r"/></svg></button>
+            <button class="arrow-btn" id="newest-prev" aria-label="قبلی"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel" id="newest-car">
+          <div class="newest-track" id="newest-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SOCIAL BANNERS ======= -->
+    <section>
+      <img class="deco deco-7" src="assets/img/wave.svg" alt="" aria-hidden="true">
+      <div class="container banners">
+        <a href="#" class="banner" data-demo="کانال تلگرام سبزلرن">
+          <img class="b-icon" src="assets/img/ic-telegram.svg" alt="تلگرام">
+          <div class="banner-text">
+            <b>بروزترین نکات آموزشی</b>
+            <span>درکانال تلگرام سبزلرن</span>
+          </div>
+          <span class="b-btn">عضـویت<svg class="ic"><use href="#i-arrow-l"/></svg></span>
+        </a>
+        <a href="#" class="banner" data-demo="صفحه اینستاگرام سبزلرن">
+          <img class="b-icon" src="assets/img/ic-instagram.svg" alt="اینستاگرام">
+          <div class="banner-text">
+            <b>تخفیف‌های روزانه در</b>
+            <span class="ig">صفحه‌اینستاگرام‌سبزلرن</span>
+          </div>
+          <span class="b-btn">مشاهده<svg class="ic"><use href="#i-arrow-l"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======= ARTICLES ======= -->
+    <section class="sec-pad" id="articles">
+      <img class="deco deco-4" src="assets/img/wave.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="sec-head">
+          <h2>آخرین <span class="g">مقالات</span></h2>
+          <div class="sec-line"></div>
+          <a href="articles.html" class="sec-link">همه مقالات<svg class="ic"><use href="#i-arrow-l"/></svg></a>
+        </div>
+        <div class="course-grid" id="articles-grid"></div>
+      </div>
+      <img class="deco deco-8" src="assets/img/wave.svg" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ======= REVIEWS ======= -->
+    <section class="sec-pad" id="reviews">
+      <div class="container">
+        <div class="sec-head center">
+          <h2>نظرات <span class="g">دانشجویان</span></h2>
+        </div>
+      </div>
+      <div class="reviews-viewport">
+        <div class="carousel">
+          <div class="reviews-track" id="reviews-track"></div>
+        </div>
+      </div>
+      <div class="reviews-nav">
+        <button class="arrow-btn" id="rev-next" aria-label="بعدی"><svg class="ic"><use href="#i-arrow-r"/></svg></button>
+        <button class="arrow-btn" id="rev-prev" aria-label="قبلی"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ======= FREE COURSES ======= -->
+    <section class="sec-pad" id="free">
+      <img class="deco deco-3" src="assets/img/wave.svg" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="sec-head">
+          <h2>پرطرفدار ترین های <span class="g">رایگان</span></h2>
+          <div class="sec-line"></div>
+          <a href="courses.html?free=1" class="sec-link">همه دوره های رایگان<svg class="ic"><use href="#i-arrow-l"/></svg></a>
+        </div>
+        <div class="course-grid" id="free-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======= INFO ======= -->
+    <section class="info-sec" id="info">
+      <div class="container info-wrap">
+        <div class="info-deco"></div>
+        <div class="info-card" id="info-card">
+          <h3>با دوره‌های سبزلرن برنامه‌نویسی حرفه‌ای شوید!</h3>
+          <p>اگر در ابتدای مسیر یادگیری برنامه‌نویسی قرار دارید یا پس از چند سال فعالیت حرفه‌ای به‌عنوان برنامه‌نویس به‌دنبال فضاهای تازه‌ای برای رشد هستید، دوره‌های آموزشی سبزلرن شمارا به هدف‌هایتان می‌رساند. در این مجموعه همه چیز برای یادگیری برنامه‌نویسی از صفر تا صد با دریافت آموزش‌های تخصصی برای تبدیل شدن به یک برنامه‌نویس کاربلد مهیا است. در سبزلرن دوره‌های آموزشی متنوع و کاربردی همزمان با پشتیبانی مستمر آماده شده تا بدون نیاز به کلاس یا دوره دیگر، بتوانید صفر تا صد برنامه‌نویسی را یاد بگیرید. تجربه‌های دانشجویان قبلی نشان می‌دهد که سبک تدریس اساتید محبوب سبزلرن نه‌تنها آموزش‌های استاندارد را با پروژه‌های واقعی ترکیب می‌کند، بلکه به دانشجویان تکنیک و اعتمادبه‌نفس لازم برای ادامه مسیر برنامه‌نویسی را می‌دهد. سبزلرن با تمرکز بر آموزش‌های منطبق با نیازهای بازار کار ایران و استفاده از روش‌های تدریس به‌روزشده، تضمین می‌کند که شما نه‌تنها مباحث را حرفه‌ای یاد بگیرید، بلکه با آمادگی کامل وارد بازار کار شوید.</p>
+          <h4>آموزش برنامه نویسی به سبکی منحصر به فرد</h4>
+          <div class="fade-box" id="fade-box">
+            <p>شاید وقت آن رسیده باشد که به فکر یادگیری جدی برنامه‌نویسی بیفتید. احتمالا قبلا هم با چند مرکز آموزش برنامه‌نویسی آشنا شده و احتمالا بعد از این همه تحقیق هنوز به تصمیم قطعی نرسیده‌اید، اما حالا که به سایت سبزلرن آمده‌اید، بد نیست در جریان چالش‌ها و تجربیات دیگران و کیفیت سبزلرن در آموزش کدنویسی هم قرار بگیرید تا به تصمیم‌گیری نهایی‌تان کمک کنیم. حس سردرگمی و تردید در انتخاب مسیر آموزشی برای همه علاقه‌مندان این حوزه آشناست؛ اما نگران نباشید، ما در کنار شما هستیم. کافیست یک بار یکی از دوره‌های رایگان سبزلرن را تجربه کنید تا تفاوت آموزش پروژه‌محور و کاملا فارسی را با تمام وجود لمس کنید.</p>
+          </div>
+        </div>
+        <button class="info-toggle" id="info-toggle" aria-label="بیشتر"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/layout.js?v=70"></script>
+  <script src="js/main.js?v=70"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید — سبزلرن</title>
+  <meta name="description" content="سبد خرید دوره‌های سبزلرن">
+  <meta name="theme-color" content="#f7f7f7">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.rtl.min.css?v=70">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-utilities.rtl.min.css?v=70">
+  <link rel="stylesheet" href="css/base.css?v=70">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <link rel="stylesheet" href="css/bs-bridge.css?v=70">
+  <meta property="og:site_name" content="سبزلرن">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="سبد خرید | سبزلرن">
+  <meta property="og:description" content="بازبینی سفارش، کد تخفیف و پرداخت.">
+  <meta property="og:locale" content="fa_IR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="سبد خرید | سبزلرن">
+  <meta name="twitter:description" content="بازبینی سفارش، کد تخفیف و پرداخت.">
+</head>
+<body data-layout="site" data-page="cart">
+
+  <main class="cart-main">
+    <div class="container">
+
+      <!-- ======= PAGE HEAD ======= -->
+      <div class="cart-head">
+        <div>
+          <h1 class="cart-title">
+            <svg class="ic"><use href="#i-cart"/></svg>
+            سبد خرید
+          </h1>
+          <p class="cart-sub"><span id="cart-count-text">۰</span> دوره در سبد شما قرار دارد</p>
+        </div>
+        <a href="courses.html" class="sec-link">
+          افزودن دوره جدید
+          <svg class="ic"><use href="#i-arrow-l"/></svg>
+        </a>
+      </div>
+
+      <!-- ======= CART LAYOUT ======= -->
+      <div class="cart-layout">
+
+        <!-- items -->
+        <div class="cart-items" id="cart-items"></div>
+
+        <!-- summary -->
+        <aside class="cart-summary" id="cart-summary">
+          <h3 class="sum-title">خلاصه سفارش</h3>
+
+          <div class="sum-row">
+            <span>تعداد دوره‌ها</span>
+            <b id="sum-count">۰</b>
+          </div>
+          <div class="sum-row">
+            <span>جمع کل</span>
+            <b id="sum-old">۰ تومان</b>
+          </div>
+          <div class="sum-row is-save is-hidden" id="sum-save-row">
+            <span>سود شما از تخفیف دوره‌ها</span>
+            <b class="is-green" id="sum-save">۰ تومان</b>
+          </div>
+          <div class="sum-row is-discount is-hidden" id="sum-discount-row">
+            <span>تخفیف کد <b id="sum-coupon-code"></b></span>
+            <b class="is-green" id="sum-discount">۰ تومان</b>
+          </div>
+          <div class="sum-row is-payable">
+            <span>مبلغ قابل پرداخت</span>
+            <b class="payable-num"><span id="sum-payable">۰</span> <small>تومان</small></b>
+          </div>
+
+          <div class="coupon" id="coupon-box">
+            <div class="coupon-row">
+              <input type="text" id="coupon-input" placeholder="کد تخفیف دارید؟" dir="ltr" autocomplete="off">
+              <button type="button" class="coupon-btn" id="coupon-apply">اعمال</button>
+            </div>
+            <p class="coupon-msg" id="coupon-msg"></p>
+            <p class="coupon-hint is-hidden" id="coupon-hint">💡 کد فعال فعلاً: <b>SABZ50</b> با ۵۰٪ تخفیف</p>
+          </div>
+
+          <button type="button" class="pay-btn" id="pay-online-btn" style="margin-top:10px;background:var(--c-primary-dark, #0d5c46)">پرداخت آنلاین (سندباکس)</button>
+          <button type="button" class="pay-btn" id="pay-btn">
+            <svg class="ic"><use href="#i-card"/></svg>
+            پرداخت و ثبت سفارش
+          </button>
+
+          <p class="secure-note">
+            <svg class="ic"><use href="#i-lock"/></svg>
+            پرداخت امن از طریق درگاه بانکی — نسخه دمو
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= SUCCESS MODAL ======= -->
+  <div class="modal-overlay" id="pay-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-label="پرداخت موفق">
+      <div class="done-check">
+        <svg class="ic" viewBox="0 0 64 64"><use href="#i-chk"/></svg>
+      </div>
+      <h3>پرداخت با موفقیت انجام شد!</h3>
+      <p class="modal-sub">سفارش شما با کد <b id="order-code" dir="ltr"></b> ثبت شد و همه دوره‌های خریداری‌شده به حساب کاربری‌ت اضافه شدن.</p>
+      <div class="modal-actions">
+        <a href="account.html#courses" class="auth-submit">دوره‌های من</a>
+        <button type="button" class="modal-close-btn" id="pay-modal-close">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/icons.js?v=70"></script>
+  <script src="js/data.js?v=70"></script>
+  <script src="js/app.js?v=70"></script>
+  <script src="js/api.js?v=70"></script>
+  <script src="js/layout.js?v=70"></script>
+  <script src="js/cart.js?v=70"></script>
+</body>
+</html>
