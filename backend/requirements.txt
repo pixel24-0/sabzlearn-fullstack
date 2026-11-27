@@ -1,0 +1,4 @@
+# tested with Python 3.12 — all three are pure-python, no compilation needed
+Django==5.2.19
+whitenoise==6.12.0
+gunicorn==27.0.1
